@@ -1,0 +1,12 @@
+{
+  "name": "ceylon-crown-tea",
+  "private": true,
+  "description": "Ceylon Crown Tea – full-stack e-commerce website (React + Node.js/Express + MySQL)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix backend install --omit=dev",
+    "start": "npm --prefix backend start",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev"
+  }
+}

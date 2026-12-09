@@ -1,0 +1,25 @@
+CEYLON CROWN TEA – FULL WEBSITE (Group 07)
+React website + Node.js/Express backend + MySQL database
+
+RUN IT ON YOUR MAC
+1. Extract this ZIP and open the Ceylon-Crown-Tea-Website folder in VS Code.
+2. Terminal > New Terminal, then run:
+     brew install node mysql          (only if you don't have them)
+     brew services start mysql
+     npm run build
+     npm start
+3. Open http://localhost:8080
+   The footer should say "Live – connected to MySQL database".
+
+LOGINS
+- Anyone can shop and check out as a guest (no login).
+- "Tea lover" / "Business" accounts: use Create account.
+- Staff: admin@ceyloncrowntea.lk / CrownAdmin123!
+
+PUT IT ONLINE
+Follow DEPLOY.md (Railway is easiest: app + MySQL in one place).
+
+QUICK VIEW WITHOUT INSTALLING ANYTHING
+frontend/dist is a ready-built copy. Opened on its own (e.g. dragged onto
+Netlify Drop) it runs in "Demo mode": everything works, but data is saved
+in each visitor's browser instead of MySQL.
