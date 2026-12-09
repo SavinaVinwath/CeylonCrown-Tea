@@ -513,8 +513,7 @@ function Checkout({ cart, setCart, products, user, reload }: { cart: CartItem[];
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
-  const [method, setMethod] = useState('Bank transfer (simulated)');
-  const [bank, setBank] = useState('Bank of Ceylon');
+  const [method, setMethod] = useState('Cash on delivery');
   const [done, setDone] = useState<Order | null>(null);
   const { error, busy, run } = useAction();
   const role = user?.role ?? 'guest';
@@ -523,12 +522,11 @@ function Checkout({ cart, setCart, products, user, reload }: { cart: CartItem[];
   function pay(e: FormEvent) {
     e.preventDefault();
     run(async () => {
-      const order = await store.placeOrder({ items: cart, customerName: name, customerEmail: email, phone, address, city, payment: method, bank }, user);
+      const order = await store.placeOrder({ items: cart, customerName: name, customerEmail: email, phone, address, city, payment: method, bank: '' }, user);
       setCart([]); setDone(order); setStep(3); window.scrollTo(0, 0);
       await reload();
     });
   }
-  const ref = `CC-${(email || 'guest').split('@')[0].replace(/[^a-z0-9]/gi, '').slice(0, 8).toUpperCase()}`;
   return (
     <section className="section checkout-wrap">
       <span className="eyebrow">Almost time for tea</span><h1>Checkout</h1>
@@ -537,7 +535,7 @@ function Checkout({ cart, setCart, products, user, reload }: { cart: CartItem[];
         <div className="confirmation">
           <div className="success-icon"><CheckCircle2 size={35} /></div>
           <h2>Thank you for your order!</h2>
-          <p>Your order has been created. This is a simulated payment – no money was transferred.</p>
+          <p>Your order has been created.</p>
           <div className="order-number"><span>Order number</span><b>{done.id}</b><button onClick={() => navigator.clipboard?.writeText(done.id)}>Copy</button></div>
           <p className="muted">Status: {done.status}</p>
           {user ? <Link className="btn primary" to="/account">View my orders</Link> : <>
@@ -559,16 +557,7 @@ function Checkout({ cart, setCart, products, user, reload }: { cart: CartItem[];
               <button className="btn primary" type="submit">Continue to payment <ArrowRight size={16} /></button>
             </> : <>
               <h2>Choose a payment method</h2>
-              <p className="muted">Demo payment only. Never enter real banking passwords, PINs or card details here.</p>
-              {['Bank transfer (simulated)', 'Cash on delivery (demo)', 'Online payment (simulated)'].map(m => (
-                <label className="payment-choice" key={m}><input type="radio" name="payment" checked={method === m} onChange={() => setMethod(m)} /><span><b>{m}</b><small>{m.startsWith('Bank') ? 'Use the demo reference details shown below.' : m.startsWith('Cash') ? 'Pay when your tea is delivered.' : 'Simulated checkout only; no card details or real charge.'}</small></span></label>
-              ))}
-              {method.startsWith('Bank') && <div className="bank-details">
-                <h3>Bank transfer details (DEMO ONLY)</h3>
-                <label>Select bank<select value={bank} onChange={e => setBank(e.target.value)}><option>Bank of Ceylon</option><option>People's Bank</option><option>Commercial Bank</option><option>Hatton National Bank</option><option>Sampath Bank</option></select></label>
-                <p><b>Account name:</b> Ceylon Crown Tea Factory (Demo)</p><p><b>Account number:</b> 000123456789</p><p><b>Total payable:</b> {money(t.total)}</p><p><b>Payment reference:</b> {ref}</p>
-                <small>Placeholder details for testing only. Do not transfer real money.</small>
-              </div>}
+              <label className="payment-choice"><input type="radio" name="payment" checked={method === 'Cash on delivery'} onChange={() => setMethod('Cash on delivery')} /><span><b>Cash on delivery</b><small>Pay when your tea is delivered.</small></span></label>
               {error && <p className="error">{error}</p>}
               <div className="button-row"><button type="button" className="btn secondary" onClick={() => setStep(1)}>Back</button><button className="btn primary" type="submit" disabled={busy}>{busy ? 'Placing order…' : 'Confirm order'} <CheckCircle2 size={16} /></button></div>
             </>}

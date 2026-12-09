@@ -47,4 +47,4 @@ To put it online, follow **DEPLOY.md** (Railway, or Render + Aiven).
 - Images: `frontend/public/images/` (keep the file names to swap photos)
 - Business rules (delivery fee, wholesale tiers): top of `backend/server.js` and `frontend/src/data.ts`
 
-All prices are illustrative academic figures from the business plan, and payments are simulated – no real money is taken.
+All prices are illustrative academic figures from the business plan. Orders use cash on delivery.

@@ -101,7 +101,7 @@ h1, h2, h3 { margin: 0; }
 .role-hint { display: flex; gap: 7px; align-items: center; font-size: 12px; color: var(--gold-dark); margin: 0 0 14px; }
 .form-stack { display: flex; flex-direction: column; gap: 15px; }
 .form-stack label, .checkout-form > label { display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; font-weight: 700; color: #3c4a3f; }
-.form-stack input, .form-stack textarea, .form-stack select, .checkout-form input, .checkout-form textarea, .bank-details select, .reply-row input, .row-actions select, .admin-table select {
+.form-stack input, .form-stack textarea, .form-stack select, .checkout-form input, .checkout-form textarea, .reply-row input, .row-actions select, .admin-table select {
   width: 100%; border: 1px solid var(--line); background: #fffdf8; border-radius: 10px; padding: 12px 13px; color: var(--ink); outline: none; font-size: 13.5px; font-weight: 400;
 }
 .form-stack input:focus, .form-stack textarea:focus, .form-stack select:focus, .checkout-form input:focus, .checkout-form textarea:focus, .reply-row input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #c39a4a26; }
@@ -281,10 +281,6 @@ label.remember input { width: auto; }
 .payment-choice { display: flex !important; flex-direction: row !important; gap: 12px !important; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; }
 .payment-choice input { width: auto !important; margin-top: 3px; }
 .payment-choice b { display: block; font-size: 14px; } .payment-choice small { display: block; font-weight: 400; color: var(--muted); margin-top: 3px; }
-.bank-details { background: var(--cream); border: 1px dashed var(--gold); border-radius: 14px; padding: 16px 18px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
-.bank-details h3 { font-size: 14px; color: var(--green-900); margin-bottom: 6px; }
-.bank-details p { margin: 2px 0; } .bank-details small { color: #8c6a2c; margin-top: 6px; }
-.bank-details label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 12px; margin-bottom: 8px; }
 .confirmation { text-align: center; max-width: 560px; margin: 20px auto; background: #fffdf8; border: 1px solid var(--line); border-radius: 26px; padding: 44px 30px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .confirmation h2 { font: 500 32px 'Playfair Display', serif; color: var(--green-900); }
 .success-icon { width: 70px; height: 70px; border-radius: 50%; background: #e7f1e2; color: var(--green-600); display: grid; place-items: center; }

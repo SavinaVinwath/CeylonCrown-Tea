@@ -180,7 +180,7 @@ app.post('/api/orders', optionalAuth, wrap(async (req, res) => {
   if (!EMAIL.test(email)) throw new HttpError(400, 'Enter a valid email address.');
   const items = Array.isArray(b.items) ? b.items : [];
   if (!items.length) throw new HttpError(400, 'Your cart is empty.');
-  const payment = ['Bank transfer (simulated)', 'Cash on delivery (demo)', 'Online payment (simulated)'].includes(b.payment) ? b.payment : 'Cash on delivery (demo)';
+  const payment = 'Cash on delivery';
   const role = req.user ? req.user.role : 'guest';
 
   const conn = await pool.getConnection();
@@ -206,7 +206,7 @@ app.post('/api/orders', optionalAuth, wrap(async (req, res) => {
     const discount = Math.round(subtotal * rate);
     const deliveryFee = subtotal - discount >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE;
     const total = subtotal - discount + deliveryFee;
-    const status = payment.startsWith('Bank') ? `Awaiting bank transfer verification (${text(b.bank, 60) || 'bank'})` : payment.startsWith('Cash') ? 'Cash on delivery · pending dispatch' : 'Simulated online payment · no money charged';
+    const status = 'Cash on delivery · pending dispatch';
     const id = `CCT-${Date.now().toString().slice(-8)}`;
 
     await conn.query('INSERT INTO orders(id,user_id,customer_email,customer_name,role,phone,address,city,payment,subtotal,discount,delivery_fee,total,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',

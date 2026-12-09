@@ -60,7 +60,7 @@ export function priceLines(lines: OrderLine[], role: Role | 'guest') {
   const deliveryFee = subtotal === 0 || subtotal - discount >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE;
   return { subtotal, packs, rate, discount, deliveryFee, total: subtotal - discount + deliveryFee };
 }
-const statusFor = (payment: string, bank: string) => payment.startsWith('Bank') ? `Awaiting bank transfer verification (${bank})` : payment.startsWith('Cash') ? 'Cash on delivery · pending dispatch' : 'Simulated online payment · no money charged';
+const statusFor = (_payment: string, _bank: string) => 'Cash on delivery · pending dispatch';
 
 /* ======================= API (Node.js + MySQL) ======================= */
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
