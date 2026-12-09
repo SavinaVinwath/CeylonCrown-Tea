@@ -257,7 +257,7 @@ function Shell({ user, logout, cartCount, mode, children }: { user: User | null;
         <div className="footer-brand">
           <Brand light />
           <p>Dependable Ceylon tea, carefully checked and neatly packed, with flexible ordering and responsive local service.</p>
-          <span>© 2026 Ceylon Crown Tea Factory · Group 07 · IS3109 Digital Innovation</span>
+          <span>© 2026 Ceylon Crown Tea Factory</span>
           <span className={mode === 'api' ? 'mode-badge live' : 'mode-badge'}><i />{mode === 'api' ? 'Live – connected to MySQL database' : 'Data saved in this browser'}</span>
         </div>
         <div className="footer-col">
