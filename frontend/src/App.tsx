@@ -128,7 +128,7 @@ function Gate({ onLogin, mode: dataMode }: { onLogin: (u: User) => void; mode: M
           </div>
           {role !== 'admin' && <p className="switch-mode">{mode === 'login' ? 'New to Ceylon Crown?' : 'Already have an account?'} <button type="button" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); }}>{mode === 'login' ? 'Create account' : 'Sign in'}</button></p>}
           <p className="switch-mode guest-link"><Link to="/shop">Continue shopping without an account <ArrowRight size={14} /></Link></p>
-          <p className="tiny-note">{dataMode === 'api' ? 'Secure sign-in: passwords are encrypted (bcrypt) and your account is stored in our MySQL database.' : 'Demo mode: the online database is not connected here, so accounts and orders are stored in this browser only.'}</p>
+          <p className="tiny-note">{dataMode === 'api' ? 'Secure sign-in: passwords are encrypted (bcrypt) and your account is stored in our MySQL database.' : 'The online database is not connected here, so accounts and orders are stored in this browser only.'}</p>
         </div>
       </section>
     </div>
@@ -258,7 +258,7 @@ function Shell({ user, logout, cartCount, mode, children }: { user: User | null;
           <Brand light />
           <p>Dependable Ceylon tea, carefully checked and neatly packed, with flexible ordering and responsive local service.</p>
           <span>© 2026 Ceylon Crown Tea Factory · Group 07 · IS3109 Digital Innovation</span>
-          <span className={mode === 'api' ? 'mode-badge live' : 'mode-badge'}><i />{mode === 'api' ? 'Live – connected to MySQL database' : 'Demo mode – data saved in this browser'}</span>
+          <span className={mode === 'api' ? 'mode-badge live' : 'mode-badge'}><i />{mode === 'api' ? 'Live – connected to MySQL database' : 'Data saved in this browser'}</span>
         </div>
         <div className="footer-col">
           <h3>Shop</h3>
@@ -984,7 +984,7 @@ function StaffAccountManager({ mode }: { mode: Mode }) {
       <div className="panel">
         <h2>{mode === 'api' ? 'All accounts' : 'Accounts in this browser'}</h2>
         {accounts.map(a => <div className="submission-row" key={a.email}><div><b>{a.name}</b><small>{a.email}{a.business ? ` · ${a.business}` : ''}</small></div><span className="status">{a.role === 'admin' ? 'Staff' : a.role === 'wholesale' ? 'Business' : 'Customer'}</span></div>)}
-        <p className="tiny-note">{mode === 'api' ? 'Accounts are stored in the MySQL database with bcrypt-hashed passwords.' : 'Demo mode: accounts are stored in this browser only.'}</p>
+        <p className="tiny-note">{mode === 'api' ? 'Accounts are stored in the MySQL database with bcrypt-hashed passwords.' : 'Accounts are stored in this browser only.'}</p>
       </div>
     </div>
   );

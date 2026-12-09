@@ -23,7 +23,7 @@ To put it online, follow **DEPLOY.md** (Railway, or Render + Aiven).
 ### Two data modes
 
 - **Live mode:** when the website can reach the backend, everything (accounts, orders, stock, quotes, batches) is saved in **MySQL** and shared by all visitors. The footer shows *"Live – connected to MySQL database"*.
-- **Demo mode:** if the website is opened without a backend (e.g. as a static file or preview), it still works fully but saves data only in that browser. The footer shows *"Demo mode"*.
+- **Browser storage:** if the website is opened without a backend (e.g. as a static file or preview), it still works fully but saves data only in that browser. The footer shows *"Data saved in this browser"*.
 
 ## Features
 
